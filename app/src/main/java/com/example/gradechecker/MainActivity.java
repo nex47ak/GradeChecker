@@ -7,6 +7,8 @@ import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.content.Intent;
+
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -54,7 +56,12 @@ public class MainActivity extends AppCompatActivity {
                     .setCancelable(false).show();
             new Handler(Looper.getMainLooper()).postDelayed(() -> {
                 wait.dismiss();   // when the work ends
-                tvGrade.setText("Grade: " + toGrade(mark));
+                String grade = toGrade(mark);
+                Intent intent = new Intent(MainActivity.this,
+                        ResultActivity.class);
+                intent.putExtra(ResultActivity.EXTRA_MARK, mark);
+                intent.putExtra(ResultActivity.EXTRA_GRADE, grade);
+                startActivity(intent);
             }, 1500);            // 1.5 seconds
 
 
